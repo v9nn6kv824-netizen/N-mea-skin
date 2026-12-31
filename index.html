@@ -1,1 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Numéa Skin by Aisha — Botanical Skincare Crafted to Glow</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (luxury serif) + Inter (clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#faf7f4',
+            blush: '#f5e1e4',
+            blushDark: '#ebd0d4',
+            gold: '#b89352',
+            goldDark: '#9a783d',
+            charcoal: '#2b2421',
+            muted: '#6e625c',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth view transitions */
+    .page-view {
+      animation: fadeInUp 0.28s ease-out;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #faf7f4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ebd0d4;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased overflow-x-hidden selection:bg-blush selection:text-charcoal">
+
+  <!-- Announcement Bar -->
+  <div class="bg-charcoal text-ivory text-[11px] sm:text-xs tracking-[0.18em] uppercase text-center py-2.5 px-4">
+    Botanical Skincare • Handcrafted in Small Batches • Order via WhatsApp
+  </div>
+
+  <!-- Sticky Header & Navigation -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-blushDark/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <button onclick="navigateTo('home')" class="text-left group focus:outline-none">
+        <span class="block font-serif text-2xl sm:text-3xl font-semibold tracking-[0.12em] text-charcoal group-hover:text-gold transition-colors leading-none">
+          NUMÉA
+        </span>
+        <span class="block text-[9px] sm:text-[10px] tracking-[0.26em] uppercase text-gold mt-0.5">
+          Skin by Aisha
+        </span>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-xs tracking-[0.14em] uppercase font-medium">
+        <button onclick="navigateTo('home')" id="nav-home" class="nav-link hover:text-gold transition-colors py-1 border-b-2 border-transparent">
+          Home
+        </button>
+        <button onclick="navigateTo('shop')" id="nav-shop" class="nav-link hover:text-gold transition-colors py-1 border-b-2 border-transparent">
+          All Products
+        </button>
+        <button onclick="navigateTo('product', 'clay-mask')" id="nav-clay-mask" class="nav-link hover:text-gold transition-colors py-1 border-b-2 border-transparent">
+          Clay Mask
+        </button>
+        <button onclick="navigateTo('product', 'toner')" id="nav-toner" class="nav-link hover:text-gold transition-colors py-1 border-b-2 border-transparent">
+          Toner
+        </button>
+        <button onclick="navigateTo('product', 'face-oil')" id="nav-face-oil" class="nav-link hover:text-gold transition-colors py-1 border-b-2 border-transparent">
+          Glow Oil
+        </button>
+      </nav>
+
+      <!-- Right Actions: Bag Button -->
+      <div class="flex items-center gap-2">
+        <button
+          onclick="toggleCart(true)"
+          aria-label="Open Shopping Bag"
+          class="relative flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-blush hover:bg-blushDark text-charcoal text-xs tracking-wider uppercase font-medium transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Bag</span>
+          <span id="cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-charcoal text-ivory text-[10px] font-semibold">
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Horizontal Pill Navigation -->
+    <div class="md:hidden border-t border-blushDark/40 bg-ivory/95 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-2 px-4 py-2.5 w-max text-[11px] tracking-[0.1em] uppercase font-medium">
+        <button onclick="navigateTo('home')" data-mobile-nav="home" class="mobile-pill px-3.5 py-1.5 rounded-full border border-blushDark bg-white text-charcoal transition-colors">
+          Home
+        </button>
+        <button onclick="navigateTo('shop')" data-mobile-nav="shop" class="mobile-pill px-3.5 py-1.5 rounded-full border border-blushDark bg-white text-charcoal transition-colors">
+          All Products
+        </button>
+        <button onclick="navigateTo('product', 'clay-mask')" data-mobile-nav="clay-mask" class="mobile-pill px-3.5 py-1.5 rounded-full border border-blushDark bg-white text-charcoal transition-colors">
+          Clay Mask
+        </button>
+        <button onclick="navigateTo('product', 'black-soap')" data-mobile-nav="black-soap" class="mobile-pill px-3.5 py-1.5 rounded-full border border-blushDark bg-white text-charcoal transition-colors">
+          Black Soap
+        </button>
+        <button onclick="navigateTo('product', 'face-cream')" data-mobile-nav="face-cream" class="mobile-pill px-3.5 py-1.5 rounded-full border border-blushDark bg-white text-charcoal transition-colors">
+          Face Cream
+        </button>
+        <button onclick="navigateTo('product', 'face-soap')" data-mobile-nav="face-soap" class="mobile-pill px-3.5 py-1.5 rounded-full border border-blushDark bg-white text-charcoal transition-colors">
+          Face Soap
+        </button>
+        <button onclick="navigateTo('product', 'toner')" data-mobile-nav="toner" class="mobile-pill px-3.5 py-1.5 rounded-full border border-blushDark bg-white text-charcoal transition-colors">
+          Toner
+        </button>
+        <button onclick="navigateTo('product', 'face-oil')" data-mobile-nav="face-oil" class="mobile-pill px-3.5 py-1.5 rounded-full border border-blushDark bg-white text-charcoal transition-colors">
+          Glow Oil
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic SPA Container -->
+  <main id="app-root" class="min-h-[75vh]"></main>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-blushDark/70 bg-white/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+      <div>
+        <h3 class="font-serif text-2xl tracking-[0.12em] text-charcoal">NUMÉA SKIN</h3>
+        <p class="text-[11px] tracking-[0.22em] uppercase text-gold mt-1">By Aisha</p>
+        <p class="text-sm text-muted mt-3 max-w-xs mx-auto md:mx-0">
+          Botanical skincare crafted to glow, nourish, and replenish your natural radiance every day.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-xs tracking-[0.18em] uppercase font-semibold text-charcoal mb-3">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-muted">
+          <li><button onclick="navigateTo('home')" class="hover:text-gold transition-colors">Home</button></li>
+          <li><button onclick="navigateTo('shop')" class="hover:text-gold transition-colors">All Products (6)</button></li>
+          <li><button onclick="navigateTo('product', 'black-soap')" class="hover:text-gold transition-colors">Turmeric Black Soap</button></li>
+          <li><button onclick="navigateTo('product', 'face-oil')" class="hover:text-gold transition-colors">Glow Face Oil</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs tracking-[0.18em] uppercase font-semibold text-charcoal mb-3">Order & Support</h4>
+        <p class="text-sm text-muted mb-4">
+          Add your favorite products to your bag and check out seamlessly via WhatsApp.
+        </p>
+        <button
+          onclick="toggleCart(true)"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-charcoal text-ivory text-xs tracking-[0.14em] uppercase hover:bg-gold transition-colors"
+        >
+          View Shopping Bag
+        </button>
+      </div>
+    </div>
+    <div class="border-t border-blushDark/50 py-4 text-center text-xs text-muted">
+      © 2026 Numéa Skin by Aisha. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Slide-out Shopping Bag Drawer -->
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-charcoal/40 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-ivory z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+  >
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-blushDark flex items-center justify-between bg-white/80">
+      <div>
+        <h2 class="font-serif text-2xl text-charcoal tracking-wide">Your Bag</h2>
+        <p class="text-xs text-muted mt-0.5" id="drawer-subtitle">0 items selected</p>
+      </div>
+      <button
+        onclick="toggleCart(false)"
+        aria-label="Close Bag"
+        class="p-2 rounded-full hover:bg-blush text-charcoal transition-colors"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Items -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="px-6 py-5 border-t border-blushDark bg-white space-y-4">
+      <div class="flex items-center justify-between text-base">
+        <span class="text-muted font-medium">Subtotal</span>
+        <span id="cart-subtotal" class="font-serif text-2xl font-semibold text-charcoal">₦0</span>
+      </div>
+      <p class="text-[11px] text-muted">
+        Delivery fees are confirmed directly on WhatsApp based on your location.
+      </p>
+      <button
+        onclick="checkoutWhatsApp()"
+        id="whatsapp-checkout-btn"
+        class="w-full py-3.5 px-6 rounded-full bg-gold hover:bg-goldDark text-white text-xs sm:text-sm font-medium tracking-[0.14em] uppercase transition-colors flex items-center justify-center gap-2 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        <span>Checkout via WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-charcoal text-ivory px-5 py-3 rounded-full shadow-xl text-xs sm:text-sm tracking-wide opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2"
+  >
+    <span class="w-2 h-2 rounded-full bg-gold inline-block"></span>
+    <span id="toast-message">Added to bag</span>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    /**
+     * Product Catalog Data
+     * Matches exact root-level image filenames for GitHub Pages.
+     */
+    const PRODUCTS = [
+      {
+        id: 'clay-mask',
+        name: 'Clay Mask',
+        subtitle: 'Detoxifying & Pore-Refining Mask',
+        price: 5500,
+        image: 'clay-mask.jpg',
+        tag: 'Purify',
+        size: 'Standard Jar',
+        description:
+          'A gentle yet effective botanical clay mask crafted to draw out impurities, absorb excess oil, and leave your complexion smooth, refreshed, and visibly brighter.',
+        benefits: [
+          'Deeply cleanses and detoxifies pores',
+          'Absorbs excess oil and controls shine',
+          'Helps reduce acne and breakouts',
+          'Brightens and evens out skin tone',
+        ],
+        howToUse:
+          'Apply an even layer onto clean, dry skin avoiding the eye area. Leave on for 10–15 minutes, then rinse thoroughly with lukewarm water. Use 2–3 times weekly.',
+      },
+      {
+        id: 'black-soap',
+        name: 'Turmeric Black Soap',
+        subtitle: 'Glow Cleansing Paste',
+        price: 4500,
+        image: 'black-soap.jpg',
+        tag: 'Bestseller',
+        size: 'Standard Jar',
+        description:
+          'Our signature glow turmeric black soap blends traditional botanicals with raw honey and nourishing oils to gently exfoliate, fade dark spots, and clarify dull skin.',
+        benefits: [
+          'Helps reduce acne and breakouts',
+          'Fades dark spots and hyperpigmentation',
+          'Brightens dull skin and improves texture',
+          'Gently exfoliates while keeping skin hydrated',
+        ],
+        howToUse:
+          'Scoop a small amount onto damp hands, lather gently onto face and body in circular motions, leave for 1–2 minutes, and rinse clean.',
+      },
+      {
+        id: 'face-cream',
+        name: 'Face Cream',
+        subtitle: 'Lighten • Nourish • Glow',
+        price: 5000,
+        image: 'face-cream.jpg',
+        tag: 'Daily Hydration',
+        size: '50g / 1.76 oz',
+        description:
+          'A luxurious, lightweight cream designed to hydrate, brighten, and nourish the skin barrier for a smooth, radiant, and even-toned complexion.',
+        benefits: [
+          'Provides deep, non-greasy hydration',
+          'Brightens dull skin for a natural glow',
+          'Helps even out skin tone',
+          'Formulated with gentle natural ingredients',
+        ],
+        howToUse:
+          'Apply a pearl-sized amount evenly over face and neck morning and night after cleansing and toning.',
+      },
+      {
+        id: 'face-soap',
+        name: 'Face Soap',
+        subtitle: 'Gentle Botanical Daily Cleanser',
+        price: 4000,
+        image: 'face-soap.jpg',
+        tag: 'Everyday Care',
+        size: 'Standard Jar',
+        description:
+          'A soothing daily facial cleanser formulated to lift away dirt, excess sebum, and buildup without stripping your skin of its essential moisture.',
+        benefits: [
+          'Gently cleanses without over-drying',
+          'Leaves skin feeling soft and balanced',
+          'Supports a clearer, healthier complexion',
+          'Suitable for daily morning and evening routines',
+        ],
+        howToUse:
+          'Lather gently with lukewarm water, massage onto damp face for 30–60 seconds, rinse thoroughly, and pat dry with a clean towel.',
+      },
+      {
+        id: 'toner',
+        name: 'Brightening Toner',
+        subtitle: 'Brighten • Tone • Refresh',
+        price: 4500,
+        image: 'toner.jpg',
+        tag: 'All Skin Types',
+        size: '200ml / 6.76 fl.oz',
+        description:
+          'A refreshing misting toner infused with natural extracts to balance skin pH, tighten the look of pores, and prep your skin for better absorption of creams and oils.',
+        benefits: [
+          'Brightens and refreshes tired skin instantly',
+          'Helps minimize the appearance of pores',
+          'Evens out skin tone and hydrates',
+          'Preps skin for serums and moisturizers',
+        ],
+        howToUse:
+          'After cleansing, mist directly onto face or apply with a cotton pad. Let absorb before applying your Face Cream and Glow Face Oil.',
+      },
+      {
+        id: 'face-oil',
+        name: 'Glow Face Oil',
+        subtitle: 'Radiant Botanical Elixir',
+        price: 6000,
+        image: 'face-oil.jpg',
+        tag: 'Customer Favorite',
+        size: '30ml Dropper',
+        description:
+          'Packed with rosehip, sweet almond, jojoba, vitamin E, and nourishing botanical oils to lock in moisture and leave your skin silky, soft, and glowing.',
+        benefits: [
+          'Seals in moisture for lasting softness',
+          'Enriched with rosehip, almond, jojoba & vitamin E',
+          'Boosts luminosity without heavy residue',
+          'Smooths dry patches and refines texture',
+        ],
+        howToUse:
+          'Warm 2–3 drops between your palms and gently press onto your face and neck as the final step of your skincare routine.',
+      },
+    ];
+
+    /**
+     * Application State
+     */
+    let currentView = 'home'; // 'home' | 'shop' | 'product'
+    let currentProductId = 'clay-mask';
+    let productQty = 1;
+    let cart = [];
+
+    // Load saved cart safely from localStorage
+    try {
+      const saved = localStorage.getItem('numea_cart_v1');
+      if (saved) cart = JSON.parse(saved);
+    } catch (e) {
+      cart = [];
+    }
+
+    /**
+     * Helper: Format Naira currency
+     */
+    function formatNaira(amount) {
+      return '₦' + Number(amount).toLocaleString('en-NG');
+    }
+
+    /**
+     * Helper: Graceful image fallback SVG/placehold.co URL
+     */
+    function getFallbackImage(label) {
+      const encoded = encodeURIComponent(label || 'Numéa Skin');
+      return `https://placehold.co/600x600/f5e1e4/2b2421?text=${encoded}`;
+    }
+
+    /**
+     * Helper: Save cart & update badge
+     */
+    function saveCart() {
+      try {
+        localStorage.setItem('numea_cart_v1', JSON.stringify(cart));
+      } catch (e) {
+        // Ignore storage errors
+      }
+      updateCartUI();
+    }
+
+    /**
+     * Helper: Show toast notification
+     */
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    /**
+     * SPA Navigation Handler
+     */
+    function navigateTo(view, productId = null, updateHash = true) {
+      currentView = view;
+      if (productId) {
+        currentProductId = productId;
+        productQty = 1;
+      }
+
+      if (updateHash) {
+        if (view === 'home') window.location.hash = 'home';
+        else if (view === 'shop') window.location.hash = 'shop';
+        else if (view === 'product') window.location.hash = `product/${currentProductId}`;
+      }
+
+      renderApp();
+      updateActiveNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Update Active Navigation Highlighting
+     */
+    function updateActiveNav() {
+      // Desktop nav
+      document.querySelectorAll('.nav-link').forEach((el) => {
+        el.classList.remove('border-gold', 'text-gold');
+        el.classList.add('border-transparent');
+      });
+
+      if (currentView === 'home') {
+        const el = document.getElementById('nav-home');
+        if (el) el.classList.add('border-gold', 'text-gold');
+      } else if (currentView === 'shop') {
+        const el = document.getElementById('nav-shop');
+        if (el) el.classList.add('border-gold', 'text-gold');
+      } else if (currentView === 'product') {
+        const el = document.getElementById(`nav-${currentProductId}`);
+        if (el) el.classList.add('border-gold', 'text-gold');
+      }
+
+      // Mobile pills
+      document.querySelectorAll('.mobile-pill').forEach((pill) => {
+        const target = pill.getAttribute('data-mobile-nav');
+        const isActive =
+          (currentView === 'home' && target === 'home') ||
+          (currentView === 'shop' && target === 'shop') ||
+          (currentView === 'product' && target === currentProductId);
+
+        if (isActive) {
+          pill.classList.remove('bg-white', 'text-charcoal', 'border-blushDark');
+          pill.classList.add('bg-charcoal', 'text-ivory', 'border-charcoal');
+        } else {
+          pill.classList.add('bg-white', 'text-charcoal', 'border-blushDark');
+          pill.classList.remove('bg-charcoal', 'text-ivory', 'border-charcoal');
+        }
+      });
+    }
+
+    /**
+     * Render Current View
+     */
+    function renderApp() {
+      const root = document.getElementById('app-root');
+      if (currentView === 'home') {
+        root.innerHTML = renderHomeView();
+      } else if (currentView === 'shop') {
+        root.innerHTML = renderShopView();
+      } else if (currentView === 'product') {
+        root.innerHTML = renderProductView(currentProductId);
+      }
+    }
+
+    /**
+     * VIEW 1: Front Page / Home
+     */
+    function renderHomeView() {
+      const quickCards = PRODUCTS.map(
+        (p) => `
+          <div class="group bg-white rounded-3xl border border-blushDark/60 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+            <button onclick="navigateTo('product', '${p.id}')" class="relative bg-blush/30 aspect-square overflow-hidden flex items-center justify-center p-4 focus:outline-none">
+              <img
+                src="${p.image}"
+                alt="${p.name}"
+                onerror="this.onerror=null; this.src='${getFallbackImage(p.name)}';"
+                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+              />
+              <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-charcoal text-[10px] tracking-[0.14em] uppercase px-2.5 py-1 rounded-full border border-blushDark/50">
+                ${p.tag}
+              </span>
+            </button>
+            <div class="p-4 sm:p-5 flex flex-col flex-1">
+              <button onclick="navigateTo('product', '${p.id}')" class="text-left focus:outline-none">
+                <h3 class="font-serif text-xl font-semibold text-charcoal group-hover:text-gold transition-colors">
+                  ${p.name}
+                </h3>
+              </button>
+              <p class="text-gold font-medium text-sm mt-1">${formatNaira(p.price)}</p>
+              <div class="mt-4 pt-3 border-t border-blushDark/40 flex items-center justify-between gap-2 mt-auto">
+                <button
+                  onclick="navigateTo('product', '${p.id}')"
+                  class="text-[11px] tracking-[0.12em] uppercase font-medium text-muted hover:text-charcoal transition-colors"
+                >
+                  View Page →
+                </button>
+                <button
+                  onclick="addToCart('${p.id}', 1)"
+                  class="px-3.5 py-2 rounded-full bg-blush hover:bg-gold hover:text-white text-charcoal text-[11px] tracking-[0.1em] uppercase font-medium transition-colors"
+                >
+                  + Add
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+      ).join('');
+
+      return `
+        <div class="page-view">
+          <!-- Hero Section with Group Photo -->
+          <section class="relative bg-gradient-to-b from-blush/50 via-ivory to-ivory pt-8 pb-14 sm:pt-12 sm:pb-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <!-- Hero Copy -->
+              <div class="lg:col-span-5 text-center lg:text-left order-2 lg:order-1">
+                <p class="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-gold font-medium mb-3">
+                  Luxury Botanical Skincare
+                </p>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-charcoal tracking-[0.06em] leading-[1.08]">
+                  NUMÉA SKIN
+                  <span class="block text-2xl sm:text-3xl tracking-[0.18em] text-gold font-normal mt-2">
+                    BY AISHA
+                  </span>
+                </h1>
+                <p class="font-serif italic text-xl sm:text-2xl text-muted mt-4">
+                  Botanical Skincare Crafted to Glow
+                </p>
+                <p class="text-sm text-muted mt-4 max-w-md mx-auto lg:mx-0 leading-relaxed">
+                  Clean, nourishing formulas made to brighten, clarify, and replenish your skin naturally. Explore each product on its own page below.
+                </p>
+                <div class="mt-7 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                  <button
+                    onclick="navigateTo('shop')"
+                    class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-charcoal hover:bg-gold text-ivory text-xs tracking-[0.16em] uppercase font-medium transition-colors shadow-sm"
+                  >
+                    Browse All Products
+                  </button>
+                  <button
+                    onclick="navigateTo('product', 'clay-mask')"
+                    class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white hover:bg-blush text-charcoal border border-blushDark text-xs tracking-[0.16em] uppercase font-medium transition-colors"
+                  >
+                    Explore Product Pages
+                  </button>
+                </div>
+              </div>
+
+              <!-- Hero Group Image -->
+              <div class="lg:col-span-7 order-1 lg:order-2">
+                <div class="relative rounded-[2rem] bg-white p-3 sm:p-4 shadow-lg border border-blushDark/60">
+                  <div class="rounded-[1.5rem] overflow-hidden bg-blush/30 aspect-[4/3] sm:aspect-[16/11] flex items-center justify-center">
+                    <img
+                      src="hero.png"
+                      alt="Numéa Skin by Aisha Full Collection"
+                      onerror="this.onerror=null; this.src='${getFallbackImage('Numéa Skin Collection')}';"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Clean Individual Products Preview Grid -->
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+            <div class="text-center max-w-xl mx-auto mb-10">
+              <p class="text-[11px] tracking-[0.24em] uppercase text-gold font-medium">The Collection</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1">
+                Shop Individual Pages
+              </h2>
+              <p class="text-sm text-muted mt-2">
+                Tap any product to open its dedicated page with full details, key benefits, and ordering options.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+              ${quickCards}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /**
+     * VIEW 2: All Products Catalog Page
+     */
+    function renderShopView() {
+      const cards = PRODUCTS.map(
+        (p) => `
+          <article class="bg-white rounded-3xl border border-blushDark/70 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+            <button
+              onclick="navigateTo('product', '${p.id}')"
+              class="relative bg-gradient-to-b from-blush/40 to-ivory aspect-square p-5 flex items-center justify-center focus:outline-none group"
+            >
+              <img
+                src="${p.image}"
+                alt="${p.name}"
+                onerror="this.onerror=null; this.src='${getFallbackImage(p.name)}';"
+                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+              />
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/90 text-charcoal text-[10px] tracking-[0.14em] uppercase border border-blushDark/50">
+                ${p.tag}
+              </span>
+            </button>
+
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-serif text-2xl font-semibold text-charcoal leading-tight">
+                    <button onclick="navigateTo('product', '${p.id}')" class="hover:text-gold transition-colors text-left">
+                      ${p.name}
+                    </button>
+                  </h3>
+                  <p class="text-xs text-muted mt-1">${p.subtitle}</p>
+                </div>
+                <span class="font-serif text-xl font-semibold text-gold whitespace-nowrap">
+                  ${formatNaira(p.price)}
+                </span>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-blushDark/40 grid grid-cols-2 gap-2.5 mt-auto">
+                <button
+                  onclick="navigateTo('product', '${p.id}')"
+                  class="py-2.5 px-3 rounded-full border border-blushDark text-charcoal hover:bg-blush text-[11px] tracking-[0.12em] uppercase font-medium transition-colors"
+                >
+                  Details
+                </button>
+                <button
+                  onclick="addToCart('${p.id}', 1)"
+                  class="py-2.5 px-3 rounded-full bg-charcoal hover:bg-gold text-ivory text-[11px] tracking-[0.12em] uppercase font-medium transition-colors"
+                >
+                  Add to Bag
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+      ).join('');
+
+      return `
+        <div class="page-view max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-blushDark/60">
+            <div>
+              <button
+                onclick="navigateTo('home')"
+                class="text-xs tracking-[0.14em] uppercase text-muted hover:text-gold transition-colors mb-2 inline-block"
+              >
+                ← Back to Home
+              </button>
+              <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal">
+                All Products
+              </h1>
+              <p class="text-sm text-muted mt-1">
+                6 botanical essentials crafted for glowing, healthy skin.
+              </p>
+            </div>
+            <span class="text-xs tracking-[0.16em] uppercase text-gold font-medium">
+              Showing ${PRODUCTS.length} Items
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+            ${cards}
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * VIEW 3: Dedicated Individual Product Page
+     */
+    function renderProductView(id) {
+      const idx = PRODUCTS.findIndex((p) => p.id === id);
+      const product = PRODUCTS[idx] || PRODUCTS[0];
+      const nextProduct = PRODUCTS[(idx + 1) % PRODUCTS.length];
+      const prevProduct = PRODUCTS[(idx - 1 + PRODUCTS.length) % PRODUCTS.length];
+
+      const benefitsHtml = product.benefits
+        .map(
+          (b) => `
+            <li class="flex items-start gap-2.5 text-sm text-charcoal/90">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold mt-2 flex-shrink-0"></span>
+              <span>${b}</span>
+            </li>
+          `
+        )
+        .join('');
+
+      return `
+        <div class="page-view max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+          <!-- Breadcrumb -->
+          <div class="flex items-center justify-between gap-4 mb-6 text-xs tracking-[0.14em] uppercase text-muted">
+            <button onclick="navigateTo('shop')" class="hover:text-gold transition-colors flex items-center gap-1.5">
+              <span>← Back to Shop</span>
+            </button>
+            <span>${idx + 1} / ${PRODUCTS.length}</span>
+          </div>
+
+          <!-- Studio Card Layout -->
+          <div class="bg-white rounded-[2rem] border border-blushDark/70 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left: Soft Ivory/Blush Framed Product Image -->
+            <div class="lg:col-span-6 bg-gradient-to-br from-blush/50 via-ivory to-blush/20 p-6 sm:p-10 flex items-center justify-center">
+              <div class="w-full max-w-md aspect-square rounded-3xl bg-white/80 p-5 sm:p-8 shadow-sm border border-blushDark/40 flex items-center justify-center">
+                <img
+                  src="${product.image}"
+                  alt="${product.name}"
+                  onerror="this.onerror=null; this.src='${getFallbackImage(product.name)}';"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+            </div>
+
+            <!-- Right: Details & Actions -->
+            <div class="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-center">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-blush/70 text-charcoal text-[10px] tracking-[0.16em] uppercase font-medium">
+                  ${product.tag}
+                </span>
+                <span class="text-xs text-muted">${product.size}</span>
+              </div>
+
+              <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal leading-tight">
+                ${product.name}
+              </h1>
+              <p class="text-sm text-muted mt-1 font-medium">${product.subtitle}</p>
+
+              <p class="font-serif text-3xl sm:text-4xl font-semibold text-gold mt-4">
+                ${formatNaira(product.price)}
+              </p>
+
+              <p class="text-sm sm:text-[15px] text-muted leading-relaxed mt-5">
+                ${product.description}
+              </p>
+
+              <!-- Key Benefits -->
+              <div class="mt-6 pt-6 border-t border-blushDark/50">
+                <h2 class="text-xs tracking-[0.18em] uppercase font-semibold text-charcoal mb-3">
+                  Key Benefits
+                </h2>
+                <ul class="space-y-2">
+                  ${benefitsHtml}
+                </ul>
+              </div>
+
+              <!-- Quantity & Add to Bag -->
+              <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div class="flex items-center justify-between border border-blushDark rounded-full px-2 py-1.5 bg-ivory sm:w-36">
+                  <button
+                    onclick="changeProductQty(-1)"
+                    class="w-9 h-9 rounded-full hover:bg-blush text-charcoal font-medium text-lg flex items-center justify-center transition-colors"
+                    aria-label="Decrease quantity"
+                  >
+                    −
+                  </button>
+                  <span id="product-qty-display" class="font-medium text-sm w-8 text-center">${productQty}</span>
+                  <button
+                    onclick="changeProductQty(1)"
+                    class="w-9 h-9 rounded-full hover:bg-blush text-charcoal font-medium text-lg flex items-center justify-center transition-colors"
+                    aria-label="Increase quantity"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <button
+                  onclick="addToCart('${product.id}', productQty)"
+                  class="flex-1 py-3.5 px-6 rounded-full bg-charcoal hover:bg-gold text-ivory text-xs sm:text-sm tracking-[0.16em] uppercase font-medium transition-colors shadow-sm"
+                >
+                  Add to Bag — ${formatNaira(product.price * productQty)}
+                </button>
+              </div>
+
+              <!-- How to Use -->
+              <div class="mt-6 p-4 rounded-2xl bg-ivory border border-blushDark/50">
+                <h3 class="text-[11px] tracking-[0.16em] uppercase font-semibold text-charcoal mb-1">
+                  How to Use
+                </h3>
+                <p class="text-xs text-muted leading-relaxed">${product.howToUse}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Previous / Next Product Navigation -->
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button
+              onclick="navigateTo('product', '${prevProduct.id}')"
+              class="p-4 sm:p-5 rounded-2xl bg-white border border-blushDark/60 hover:border-gold transition-colors text-left flex items-center gap-4"
+            >
+              <span class="text-gold text-lg">←</span>
+              <div>
+                <span class="block text-[10px] tracking-[0.16em] uppercase text-muted">Previous Product</span>
+                <span class="font-serif text-xl font-semibold text-charcoal">${prevProduct.name} — ${formatNaira(prevProduct.price)}</span>
+              </div>
+            </button>
+
+            <button
+              onclick="navigateTo('product', '${nextProduct.id}')"
+              class="p-4 sm:p-5 rounded-2xl bg-white border border-blushDark/60 hover:border-gold transition-colors text-right flex items-center justify-end gap-4"
+            >
+              <div>
+                <span class="block text-[10px] tracking-[0.16em] uppercase text-muted">Next Product</span>
+                <span class="font-serif text-xl font-semibold text-charcoal">${nextProduct.name} — ${formatNaira(nextProduct.price)}</span>
+              </div>
+              <span class="text-gold text-lg">→</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Product Detail Quantity Selector
+     */
+    function changeProductQty(delta) {
+      productQty = Math.max(1, productQty + delta);
+      renderApp();
+    }
+
+    /**
+     * Cart Functions
+     */
+    function addToCart(productId, qty = 1) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ id: product.id, qty });
+      }
+
+      saveCart();
+      showToast(`${product.name} added to bag`);
+    }
+
+    function updateCartItemQty(productId, delta) {
+      const item = cart.find((i) => i.id === productId);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== productId);
+      }
+      saveCart();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter((i) => i.id !== productId);
+      saveCart();
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          drawer.classList.remove('translate-x-full');
+        });
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          backdrop.classList.add('hidden');
+        }, 280);
+      }
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById('cart-count');
+      const subtitleEl = document.getElementById('drawer-subtitle');
+      const container = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const checkoutBtn = document.getElementById('whatsapp-checkout-btn');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      countEl.textContent = totalItems;
+      subtitleEl.textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'} selected`;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-16 h-16 rounded-full bg-blush/60 flex items-center justify-center mb-4 text-gold">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <p class="font-serif text-2xl text-charcoal">Your bag is empty</p>
+            <p class="text-xs text-muted mt-1 max-w-xs">
+              Explore our botanical skincare collection and add your favorites here.
+            </p>
+            <button
+              onclick="toggleCart(false); navigateTo('shop');"
+              class="mt-5 px-6 py-2.5 rounded-full bg-charcoal text-ivory text-xs tracking-[0.14em] uppercase hover:bg-gold transition-colors"
+            >
+              Browse Products
+            </button>
+          </div>
+        `;
+        subtotalEl.textContent = '₦0';
+        checkoutBtn.disabled = true;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      let subtotal = 0;
+
+      container.innerHTML = cart
+        .map((item) => {
+          const p = PRODUCTS.find((prod) => prod.id === item.id);
+          if (!p) return '';
+          const lineTotal = p.price * item.qty;
+          subtotal += lineTotal;
+
+          return `
+            <div class="flex gap-4 p-3.5 rounded-2xl bg-white border border-blushDark/50">
+              <div class="w-20 h-20 rounded-xl bg-blush/30 p-2 flex-shrink-0 flex items-center justify-center">
+                <img
+                  src="${p.image}"
+                  alt="${p.name}"
+                  onerror="this.onerror=null; this.src='${getFallbackImage(p.name)}';"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h4 class="font-serif text-lg font-semibold text-charcoal leading-tight truncate">${p.name}</h4>
+                    <p class="text-xs text-gold font-medium">${formatNaira(p.price)} each</p>
+                  </div>
+                  <button
+                    onclick="removeFromCart('${p.id}')"
+                    class="text-[11px] text-muted hover:text-charcoal underline"
+                  >
+                    Remove
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between mt-3">
+                  <div class="inline-flex items-center border border-blushDark rounded-full bg-ivory">
+                    <button
+                      onclick="updateCartItemQty('${p.id}', -1)"
+                      class="w-7 h-7 flex items-center justify-center text-charcoal hover:bg-blush rounded-full"
+                    >
+                      −
+                    </button>
+                    <span class="px-2.5 text-xs font-medium">${item.qty}</span>
+                    <button
+                      onclick="updateCartItemQty('${p.id}', 1)"
+                      class="w-7 h-7 flex items-center justify-center text-charcoal hover:bg-blush rounded-full"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <span class="font-medium text-sm text-charcoal">${formatNaira(lineTotal)}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      subtotalEl.textContent = formatNaira(subtotal);
+    }
+
+    /**
+     * WhatsApp Checkout Formatter
+     */
+    function checkoutWhatsApp() {
+      if (cart.length === 0) return;
+
+      let message = `Hello Numéa Skin by Aisha! I would like to place an order:\n\n`;
+      let total = 0;
+
+      cart.forEach((item) => {
+        const p = PRODUCTS.find((prod) => prod.id === item.id);
+        if (!p) return;
+        const lineTotal = p.price * item.qty;
+        total += lineTotal;
+        message += `• ${item.qty}x ${p.name} — ${formatNaira(lineTotal)}\n`;
+      });
+
+      message += `\nSubtotal: ${formatNaira(total)}\nPlease let me know the delivery fee and payment details. Thank you!`;
+
+      const encoded = encodeURIComponent(message);
+      // Opens WhatsApp share/chat composer (replace with your phone number e.g. https://wa.me/234XXXXXXXXXX?text=...)
+      window.open(`https://wa.me/?text=${encoded}`, '_blank');
+    }
+
+    /**
+     * Hash Routing Support
+     */
+    function handleHashChange() {
+      const hash = window.location.hash.replace('#', '');
+      if (!hash || hash === 'home') {
+        navigateTo('home', null, false);
+      } else if (hash === 'shop') {
+        navigateTo('shop', null, false);
+      } else if (hash.startsWith('product/')) {
+        const id = hash.split('/')[1];
+        if (PRODUCTS.some((p) => p.id === id)) {
+          navigateTo('product', id, false);
+        } else {
+          navigateTo('shop', null, false);
+        }
+      }
+    }
+
+    window.addEventListener('hashchange', handleHashChange);
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCartUI();
+      handleHashChange();
+    });
+  </script>
+</body>
+</html>
 
